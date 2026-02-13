@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Feedback | Embassy Nova Curepoint</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .star-rating { display: flex; flex-direction: row-reverse; justify-content: flex-end; }
+        .star-rating input { display: none; }
+        .star-rating label { font-size: 32px; color: #cbd5e1; cursor: pointer; padding: 0 4px; transition: color 0.2s; }
+        .star-rating input:checked ~ label { color: #f59e0b; }
+        .star-rating label:hover, .star-rating label:hover ~ label { color: #fbbf24; }
+        .section-title { border-left: 4px solid #0369a1; padding-left: 10px; margin: 25px 0 15px 0; font-weight: bold; color: #0369a1; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body class="bg-slate-100 font-sans antialiased pb-10">
+
+    <div id="form-container" class="max-w-md mx-auto min-h-screen bg-white shadow-2xl overflow-hidden">
+        <div class="bg-sky-900 p-8 text-white text-center">
+            <div class="text-4xl mb-2">🏥</div>
+            <h1 class="text-xl font-bold tracking-wide uppercase leading-tight">Embassy Nova</h1>
+            <h2 class="text-sm font-light tracking-[0.2em] text-sky-200">CUREPOINT HOSPITAL</h2>
+            <div class="mt-4 h-1 w-16 bg-sky-400 mx-auto rounded-full"></div>
+        </div>
+
+        <div class="p-6">
+            <form id="feedbackForm" action="https://formspree.io/f/mpqjpnbe" method="POST">
+                
+                <p class="text-center text-gray-500 text-xs mb-6 italic">Empowering our community through excellence in care.</p>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Primary Department Visited</label>
+                    <select name="department" required class="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 focus:ring-2 focus:ring-sky-500 outline-none">
+                        <option value="">-- Select One --</option>
+                        <option value="Inpatient">Inpatient (Admission/Ward)</option>
+                        <option value="Laboratory">Laboratory Services</option>
+                        <option value="Pharmacy">Pharmacy</option>
+                        <option value="Emergency">Emergency (ER)</option>
+                        <option value="Outpatient">Outpatient Clinic</option>
+                        <option value="Radiology">Radiology / X-Ray</option>
+                    </select>
+                </div>
+
+                <div class="section-title">Medical Care & Safety</div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-semibold mb-1">Quality of Medical Care</label>
+                    <div class="star-rating">
+                        <input type="radio" id="q5" name="medical_quality" value="5" required/><label for="q5">★</label>
+                        <input type="radio" id="q4" name="medical_quality" value="4" /><label for="q4">★</label>
+                        <input type="radio" id="q3" name="medical_quality" value="3" /><label for="q3">★</label>
+                        <input type="radio" id="q2" name="medical_quality" value="2" /><label for="q2">★</label>
+                        <input type="radio" id="q1" name="medical_quality" value="1" /><label for="q1">★</label>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-semibold mb-2">Did staff practice visible hand hygiene?</label>
+                    <div class="flex gap-4">
+                        <label class="flex items-center text-sm cursor-pointer"><input type="radio" name="hygiene" value="Yes" class="mr-2 accent-sky-700"> Yes</label>
+                        <label class="flex items-center text-sm cursor-pointer"><input type="radio" name="hygiene" value="No" class="mr-2 accent-sky-700"> No</label>
+                    </div>
+                </div>
+
+                <div class="section-title">Ancillary Services</div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-semibold mb-2">Pharmacy Experience</label>
+                    <select name="pharmacy_exp" class="w-full p-3 border border-slate-200 rounded-xl bg-slate-50">
+                        <option value="N/A">Not Applicable</option>
+                        <option value="Excellent">Excellent / Clear Explanation</option>
+                        <option value="Average">Satisfactory</option>
+                        <option value="Poor">Poor / Long Wait</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-semibold mb-2">Laboratory Professionalism</label>
+                    <select name="lab_exp" class="w-full p-3 border border-slate-200 rounded-xl bg-slate-50">
+                        <option value="N/A">Not Applicable</option>
+                        <option value="Excellent">Highly Professional</option>
+                        <option value="Average">Satisfactory</option>
+                        <option value="Poor">Needs Improvement</option>
+                    </select>
+                </div>
+
+                <div class="section-title">Departure</div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-semibold mb-2 text-center">Recommend us to others? (1 to 10)</label>
+                    <input type="range" name="nps" min="1" max="10" step="1" value="10" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-sky-700">
+                    <div class="flex justify-between text-[10px] text-gray-400 mt-2 px-1 font-bold italic">
+                        <span>1 (NOT LIKELY)</span>
+                        <span>10 (EXTREMELY LIKELY)</span>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-semibold mb-2">Discharge Clarity (For Inpatients)</label>
+                    <select name="discharge_instructions" class="w-full p-3 border border-slate-200 rounded-xl bg-slate-50">
+                        <option value="N/A">N/A</option>
+                        <option value="Very Clear">Home care was made very clear</option>
+                        <option value="Unclear">I have questions about my home care</option>
+                    </select>
+                </div>
+
+                <div class="mb-8">
+                    <label class="block text-gray-700 text-sm font-semibold mb-2">Staff Shout-out or Comments</label>
+                    <textarea name="comments" rows="3" class="w-full p-3 border border-slate-200 rounded-xl bg-slate-50 outline-none focus:ring-2 focus:ring-sky-500" placeholder="Names of staff or details..."></textarea>
+                </div>
+
+                <button type="submit" id="submitBtn" class="w-full bg-sky-700 text-white font-bold py-4 rounded-2xl shadow-lg hover:bg-sky-800 transform active:scale-95 transition-all">
+                    SUBMIT FEEDBACK
+                </button>
+            </form>
+        </div>
+
+        <footer class="p-8 text-center bg-slate-50 border-t border-slate-100">
+            <p class="text-[10px] text-slate-400 uppercase tracking-[0.2em]">Quality Assurance Department</p>
+            <p class="text-[9px] text-slate-300 mt-1 uppercase">Embassy Nova Curepoint Hospital</p>
+        </footer>
+    </div>
+
+    <div id="success-message" class="max-w-md mx-auto min-h-screen bg-white hidden flex flex-col items-center justify-center p-10 text-center">
+        <div class="w-24 h-24 bg-green-50 text-green-500 rounded-full flex items-center justify-center text-5xl mb-8 animate-bounce">✓</div>
+        <h2 class="text-2xl font-bold text-slate-800 mb-4">Feedback Received</h2>
+        <p class="text-slate-500 leading-relaxed italic">"The best interest of the patient is the only interest to be considered."</p>
+        <p class="mt-4 text-sm text-slate-400">Thank you for helping us grow at <br><strong>Embassy Nova Curepoint Hospital</strong>.</p>
+        <button onclick="window.location.reload()" class="mt-10 text-sky-700 font-bold border-b-2 border-sky-700 pb-1">Submit Another Response</button>
+    </div>
+
+    <script>
+        const form = document.getElementById('feedbackForm');
+        const formContainer = document.getElementById('form-container');
+        const successMessage = document.getElementById('success-message');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+            submitBtn.innerText = "SENDING...";
+            submitBtn.disabled = true;
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: new FormData(form),
+                    headers: { 'Accept': 'application/json' }
+                });
+                
+                if (response.ok) {
+                    formContainer.classList.add('hidden');
+                    successMessage.classList.remove('hidden');
+                    window.scrollTo(0, 0);
+                } else {
+                    alert("Submission error. Please try again.");
+                    submitBtn.innerText = "SUBMIT FEEDBACK";
+                    submitBtn.disabled = false;
+                }
+            } catch (error) {
+                alert("Network error. Check your connection.");
+                submitBtn.innerText = "SUBMIT FEEDBACK";
+                submitBtn.disabled = false;
+            }
+        };
+    </script>
+</body>
+</html>
